@@ -56,7 +56,7 @@ def local_repair(obj: np.ndarray, index: int, n: int, max_pass: int = 20) -> int
     return cur
 
 
-def classical_baselines(n: int, edges, w, obj: np.ndarray, seeds=range(20)) -> dict:
+def classical_baselines(n: int, edges, w, obj: np.ndarray, seeds=range(20), kind: str = "maxcut") -> dict:
     """Random-start single-flip hill climbing (greedy) on the same objective, and spectral bisection by the Fiedler vector (sign split)."""
     rng_scores = []
     for s in seeds:
@@ -69,6 +69,6 @@ def classical_baselines(n: int, edges, w, obj: np.ndarray, seeds=range(20)) -> d
         L[a, b] -= wi
         L[b, a] -= wi
     vals, vecs = np.linalg.eigh(L)
-    fiedler = vecs[:, 1]
-    spec_idx = bits_to_index((fiedler > np.median(fiedler)).astype(np.int64))      # median split gives a balanced bisection
+    vec = vecs[:, -1] if kind == "maxcut" else vecs[:, 1]            # largest Laplacian eigenvector for max-cut, Fiedler vector for (balanced) min-cut
+    spec_idx = bits_to_index((vec > (0 if kind == "maxcut" else np.median(vec))).astype(np.int64))
     return {"greedy_mean": float(np.mean(rng_scores)), "greedy_best": float(np.max(rng_scores)), "spectral": float(obj[spec_idx])}
