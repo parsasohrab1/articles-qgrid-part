@@ -1,7 +1,7 @@
 # Business Requirements Specification (BRS)
 
 **Product:** QGrid-Part (articles-qgrid-part)
-*Reconstructed from the README, the requirements document, the TRL assessment and the tests of this repository. Not reviewed by the owner. A patent attorney must review before publication of method details.*
+*Reconstructed from the README, the requirements document, the TRL assessment and the tests of this repository. Not reviewed by the owner. Do not publish method details covered by filed claims.*
 
 ## 1. Business problem
 Splitting a power network into two islands is a graph-partitioning problem; QAOA is proposed for such problems, but its advantage over classical methods is unclear.
