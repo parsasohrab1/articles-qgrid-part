@@ -3,7 +3,7 @@ name = "qgridpart"
 version = "0.1.0"
 description = "QAOA versus classical methods for partitioning power networks into two islands"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4", "pandas>=2.1"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4", "pandas>=2.1", "matplotlib>=3.8"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

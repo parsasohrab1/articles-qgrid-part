@@ -4,7 +4,7 @@ Transparent benchmark: weighted **MaxCut** (the formulation in [docs/SRS.md](doc
 solved by exact state-vector **QAOA** (p = 1…3, COBYLA, random restarts), **greedy** local search and **spectral** bisection, on the **IEEE 14-bus** network (14 qubits) and synthetic networks,
 with a **graph-repair** step that restores generation–load balance.
 
-**Maturity: TRL 4** (laboratory validation by exact simulation; no quantum hardware). See [docs/TRL.md](docs/TRL.md). Moving to TRL 5 needs noisy simulation/hardware and larger networks.
+**Maturity: level 5** on the public IEEE 14-bus test case (exact simulation; no quantum hardware or field deployment). See [docs/MATURITY.md](docs/MATURITY.md). Reproduce: `python3 run.py` → `results.json` and `figures/`.
 
 ## Pipeline
 | SRS | What it does | Where |
@@ -20,7 +20,8 @@ with a **graph-repair** step that restores generation–load balance.
 ```bash
 pip install -e ".[dev]"
 pytest -q
-qgridpart run --max-nodes 14 --restarts 3 --out results      # ~35 s
+python3 run.py                                                # maturity-level-5 results.json + figures (~1 min)
+qgridpart run --max-nodes 14 --restarts 10 --out results      # CSV summary (~1 min)
 ```
 `ratio_kind = expectation` is ⟨C⟩ of the QAOA state; `partition` is the value of one concrete partition (best of 1 000 samples for `+repair`, the final answer of greedy/spectral). Ratios are normalised between the worst and the best assignment.
 
